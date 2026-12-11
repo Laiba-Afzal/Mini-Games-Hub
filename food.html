@@ -1,0 +1,99 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="minigames.css">
+ </head>
+ <body class="memory-page">
+    <header>
+    <h1>🃏 Emoji Memory Flip 🍕</h1>
+  </header>
+
+  <main>
+    <section id="game-intro">
+      
+      <p>
+        Put your short-term memory and visual focus to the test! Behind sixteen mystery cards hide eight 
+        matching pairs of delicious food treats. Every flip challenges you to remember exact positions 
+        and plan your next move carefully.
+      </p>
+      
+    </section>
+     <section id="plarea">
+        <h3>Play Game</h3>
+        <p id="status">Moves: 0 | Pairs Found: 0/8</p>
+        <div id="cards" style="display: grid; grid-template-columns: repeat(4, 75px);gap: 10px;justify-content: center;margin: 15px auto;"></div>
+         <button onclick="setup()">🔀 Shuffle & Restart</button>
+     </section>
+     <p><a href="index.html">&larr; Back to Mini-Games Hub</a></p>
+     
+    <section id="rules">
+      <h2>Rules</h2>
+      <ol>
+        <li>Click any two <strong>❓</strong> cards to flip them over.</li>
+        <li>If the emojis match, they stay open; if not, they flip back after a moment.</li>
+        <li>Match all <strong>8 pairs</strong> to win the round!</li>
+      </ol>
+    </section>
+     
+     
+     </main>
+     
+     <script>
+        var pool=["🍕","🍕","🌭","🌭","🥞","🥞","🥐","🥐","🍔","🍔","🥂","🥂","🍰","🍰","🍦","🍦"];
+        var emoji=[];
+        var flipped=[],matched=0, moves=0 , lock=false;
+
+        function setup(){
+            pool.sort(function(){ return Math.random()-0.5;});
+            var chosen=pool.slice(0,8);
+            emoji=chosen.concat(chosen);
+            emoji.sort(function(){ return Math.random()-0.5;});
+
+            flipped=[],matched=0, moves=0 , lock=false;
+            document.getElementById("cards").innerText="Moves: 0 | Pairs Found: 0/8";
+
+            var box=document.getElementById("cards");
+            box.innerHTML="";
+            for(var i=0;i<emoji.length;i++){
+                box.innerHTML += '<button id="card' + i + '" onclick="flip(' + i + ')" style="height:75px; font-size:32px;">❓</button>';
+            }  
+        }
+        function flip(i){
+            var btn=document.getElementById("card"+ i);
+            if(lock || btn.innerText!== "❓") return;
+           
+            btn.innerText=emoji[i];
+            flipped.push(btn);
+
+            if(flipped.length===2){
+                moves++;
+                if(flipped[0].innerText===flipped[1].innerText){
+                    matched++;
+                   flipped=[];
+            
+                }
+                else{
+                    lock=true;
+                    setTimeout(function(){
+                        flipped[0].innerText="❓";
+                        flipped[1].innerText="❓";
+                        flipped=[];
+                        lock=false;
+                    },700);
+
+                }
+                document.getElementById("status").innerText=matched===8?"🎉You won in "+moves+" moves!":"Moves: "+moves+" | Pairs Found: "+ matched +" /8";
+
+            }
+
+        }
+       setup();
+     </script>
+     
+
+
+ </body>
+ </html>

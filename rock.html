@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissor</title>
+    <link rel="stylesheet" href="minigames.css">
+</head>
+<body class="rps-page">
+    <header>
+    <h1>✊ Rock, Paper, Scissors ✌️</h1>
+  </header>
+
+  <main>
+    <!-- Section 1: Introduction -->
+    <section id="game-intro">
+     
+      <p>
+        Challenge the computer in the classic hand game of quick choices and luck! 
+        Pick Rock, Paper, or Scissors and see if you can outsmart the Computer.
+      </p>
+    </section>
+     
+     <section id="plarea">
+      <h2>Play Game</h2>
+
+      <!-- Start Screen -->
+      <article id="start">
+        <h3>Ready to Play?</h3>
+        <button onclick="startGame()">🎮 Let's Play!</button>
+      </article>
+
+      <article id="choice" style="display: none;">
+        <h4>Choose your move</h4>
+        <button onclick="Play('Rock')">✊ Rock</button>
+        <button onclick="Play('Paper')">✋ Paper</button>
+        <button onclick="Play('Scissor')">✌️ Scissor</button>
+        <button onclick="resetGame()">Reset Score</button>
+
+        <p id="moves">Pick a button to start the first round!</p>
+        <p id="resultt">Waiting for your move....</p>
+      </article>
+
+      
+       <article id="scoreBox" style="display: none;">
+        <h4>Live Scoreboard</h4>
+        <table>
+           <thead>
+                <tr>
+                    <th>Your Wins</th>
+                    <th>Computer Wins</th>
+                    <th>Draws</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td id="ywin">0</td>
+                    <td id="cwin">0</td>
+                    <td id="draw">0</td>
+                </tr>
+            </tbody>
+        </table>
+       </article>
+    </section>
+     <p><a href="index.html">&larr; Back to Mini_Games Hub</a></p>
+    </main>
+
+    <!-- Section 2: Rules -->
+    <section id="rules">
+      <h2>Rules</h2>
+      <ol>
+        <li>Click <strong>Let's Play!</strong> to open the game arena.</li>
+        <li>Choose <strong>Rock ✊</strong>, <strong>Paper ✋</strong>, or <strong>Scissors ✌️</strong>.</li>
+        <li><strong>Rock</strong> crushes Scissors, <strong>Scissors</strong> cuts Paper, and <strong>Paper</strong> covers Rock.</li>
+        <li>Each round updates your live scoreboard below!</li>
+      </ol>
+    </section>
+    <!-- Section 3: Play Area -->
+    <script>
+        var yourwin=0;
+        var cwin=0;
+        var draws=0;
+        function startGame(){
+            document.getElementById("start").style.display="none";
+            document.getElementById("choice").style.display="block";
+            document.getElementById("scoreBox").style.display="block";
+        }
+        function Play(choice){
+            var options=["Rock","Paper","Scissor"];
+            var cp_choice=options[Math.floor(Math.random()*3)];
+
+            document.getElementById("moves").innerText="Your choice: "+choice+" | Computer choice: "+cp_choice;
+            if (choice==cp_choice){
+                draws++;
+                document.getElementById("draw").innerText=draws;
+                 document.getElementById("resultt").innerText="It's a draw!🤝";
+            }
+            else if((choice==="Rock" && cp_choice==="Scissor" )|| (cp_choice==="Paper" && choice==="Scissor" )|| (choice==="Paper" && cp_choice==="Rock")){
+                yourwin++;
+                document.getElementById("ywin").innerText=yourwin;
+                 document.getElementById("resultt").innerText="You win!🎉";
+            }
+            else{
+                cwin++;
+                document.getElementById("cwin").innerText=cwin;
+                 document.getElementById("resultt").innerText="You lose!☹";
+            }
+        }
+            function resetGame(){
+                yourwin=0;
+                cwin=0;
+                draws=0;
+                 
+                document.getElementById("ywin").innerText=0;
+                document.getElementById("cwin").innerText=0;
+                document.getElementById("draw").innerText=0;
+                document.getElementById("moves").innerText="Score reset! pick a button above.";
+                 document.getElementById("resultt").innerText="Waiting for your move......";
+            }        
+    </script>
+
+</body>
+</html>

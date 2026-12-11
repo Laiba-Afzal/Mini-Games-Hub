@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUMBER GUESS</title>
+    <link rel="stylesheet" href="minigames.css">
+</head>
+<body class="guess-page" onload="newgame()">
+    <header>
+    <h1>🔢 Number Guessing Game</h1>
+  </header>
+
+  <main>
+    <section id="plarea">
+        <h3>PLAY GAME</h3>
+        <article id="start">
+            <h4>Ready to challenge the computer?</h4>
+            <button onclick="startGame()">🎮Let's Play!</button>
+        </article>
+        <article id="guess" style="display: none;">
+            <h3>1.Enter your guess(1-50)</h3>
+            <input type="number" id="user" min="1" max="50" placeholder="Enter Guess">
+            <button onclick="checkGuess()">Submit guess</button>
+            <button onclick="newgame()">New Number</button>
+            <h3> 2.Hint &amp; Status </h3>
+            <p id= "hint">A secret number has been picked between (1-50).Start guessing..</p>
+            <hr>
+        </article>
+       
+        <article id="scoreBox" style="display: none;">
+            <h3>3.Live Scoreboard</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Attempt used</th>
+                        <th>Games Won</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td id="attempt">0</td>
+                        <td id="win">0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </article>
+     </section>
+      <p><a href="index.html">&larr; Back to Mini-Games Hub</a></p>
+
+    <section id="rules">
+      <h2>Rules</h2>
+      <ol>
+        <li>The computer secretly picks a random number from <strong>1 to 50</strong>.</li>
+        <li>Type your guess in the input box and click <strong>Submit Guess</strong>.</li>
+        <li>The game will tell you if your guess is <strong>High</strong> or <strong>Low</strong>.</li>
+        <li>Find the exact number to win a point and start a new round!</li>
+      </ol>
+    </section>
+
+     
+
+      <script>
+        var sec_num=0;
+        var attempt=0;
+        var win=0;
+        function startGame(){
+            document.getElementById("start").style.display="none";
+            document.getElementById("guess").style.display="block";
+             document.getElementById("hint").style.display="block";
+              document.getElementById("scoreBox").style.display="block";
+
+              newgame();
+            
+        }
+
+        function newgame(){
+            sec_num=Math.floor(Math.random()*50)+1;
+            attempt=0;
+            document.getElementById("attempt").innerText=attempt;
+            document.getElementById("user").value="";
+             document.getElementById("hint").innerText="Guess between 1 and 50.....";
+        }
+       function checkGuess(){
+            var guess=parseInt(document.getElementById("user").value);
+            if(isNaN(guess) || guess<1 || guess>50){
+                document.getElementById("hint").innerText="Please enter the valid number between 1 and 50.";
+                return;
+            }
+            attempt++;
+            document.getElementById("attempt").innerText=attempt;
+            
+            if(guess==sec_num)
+            {
+                win++;
+                document.getElementById("win").innerText=win;
+                 document.getElementById("hint").innerText="🎉Correct!The secret number was "+ sec_num+". You guess in"+attempt+" attempts.";
+            }
+            else if(guess<sec_num){
+                
+                 document.getElementById("hint").innerText="Your guess is less than the number.Try a higher number.";
+            }
+            else{
+                document.getElementById("hint").innerText="Your guess is greater than the number.Try a lower number.";
+            }
+       }
+
+        
+      </script>
+</body>
+
+
+</html>

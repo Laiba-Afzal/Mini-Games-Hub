@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="minigames.css">
+</head>
+<body class="ttt-page">
+    <header>
+    <h1>❌ Tic-Tac-Toe ⭕</h1>
+  </header>
+
+  <main>
+    <!-- Section 1: Richer Introduction -->
+    <section id="game-intro">
+     
+      <p>
+        Tic-Tac-Toe—also known as <em>Noughts and Crosses</em>—is one of the world's oldest and most iconic 
+        strategy games, with roots tracing all the way back to ancient Egypt and the Roman Empire. Played on a 
+        simple 3&times;3 grid, it challenges two opponents to think ahead, spot patterns early, and balance 
+        offense with defense on every single turn.
+      </p>
+      <p>
+        In this digital edition, you face off directly against the computer. Pick your favorite symbol—Cross 
+        (❌) or Circle (⭕)—claim the center or corners wisely, and try to line up three matching symbols before 
+        the CPU blocks your path or completes its own winning row!
+      </p>
+    </section>
+    
+    <section id="plarea">
+      <h2>Play Game</h2>
+
+      <!-- Start Screen -->
+      <article id="start">
+        <h3>Ready to Play?</h3>
+        <button onclick="startGame()">🎮 Let's Play!</button>
+      </article>
+
+     
+      <article id="board" style="display: none;">
+        <h4>Game Board</h4>
+         <h4>Choose Your Symbol</h4>
+        <button onclick="chooseSymbol('⭕')">Play as ⭕</button>
+         <button onclick="chooseSymbol('❌')">Play as ❌</button>
+          <button onclick="resetBoard()">New Round </button>
+          <p id="status"> </p>
+        <table id="ttt">
+            <tr>
+                <td id="c0" onclick="makeMove(0)"></td>
+                <td id="c1" onclick="makeMove(1)"></td>
+                <td id="c2" onclick="makeMove(2)"></td>
+            </tr>
+            <tr>
+                
+                <td id="c3" onclick="makeMove(3)"></td>
+                <td id="c4" onclick="makeMove(4)"></td>
+                 <td id="c5" onclick="makeMove(5)"></td>
+            </tr>
+            <tr>
+               
+                <td id="c6" onclick="makeMove(6)"></td>
+                <td id="c7" onclick="makeMove(7)"></td>
+                 <td id="c8" onclick="makeMove(8)"></td>
+            </tr>
+        </table>
+      </article>
+            <article id="ScoreBox" style="display: none;">
+                <h4>Live Scoreboard</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Your Wins</th>
+                            <th>Computer Wins</th>
+                            <th>Draws</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td id="ywin">0</td>
+                            <td id="cwin">0</td>
+                            <td id="draws">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            
+            </article>
+       
+      </section>
+     <p><a href="index.html">&larr; Back to Mini-Games Hub</a></p>
+
+    <!-- Section 2: Rules -->
+    <section id="rules">
+      
+      <h2>Rules</h2>
+      <ol>
+        <li>Click <strong>Let's Play!</strong> and choose your symbol: <strong>❌</strong> or <strong>⭕</strong>.</li>
+        <li>Click any empty cell on the 3&times;3 grid to place your symbol; the computer automatically places the other symbol in a random empty cell.</li>
+        <li>The first player to align <strong>3 matching symbols</strong> horizontally, vertically, or diagonally wins the round.</li>
+        <li>If all 9 cells fill up with no 3-in-a-row, the round ends in a <strong>Draw</strong>.</li>
+      </ol>
+    </section>
+
+    <!-- Section 3: Play Area -->
+    
+      </main>
+     <script>
+        var board = ["", "", "", "", "", "", "", "", ""];
+        var psymbol = "❌";
+        var cpsymbol = "⭕";
+        var gameOver = false;
+        var cpuThinking = false;
+
+        var pwins = 0;
+        var cpwin = 0;
+        var draw = 0;
+
+        var winPatterns = [
+          [0, 1, 2], [3, 4, 5], [6, 7, 8],
+          [0, 3, 6], [1, 4, 7], [2, 5, 8],
+          [0, 4, 8], [2, 4, 6]
+        ];
+
+        function startGame() {
+          document.getElementById("start").style.display = "none";
+          document.getElementById("board").style.display = "block";
+          document.getElementById("ScoreBox").style.display = "block";
+          resetBoard();
+        }
+
+        function chooseSymbol(symbol) {
+          if (symbol === "X" || symbol === "x" || symbol === "❌") {
+            psymbol = "❌";
+            cpsymbol = "⭕";
+          } else {
+            psymbol = "⭕";
+            cpsymbol = "❌";
+          }
+          resetBoard();
+          document.getElementById("status").innerText = "Your Symbol: " + psymbol + " | Your turn!";
+        }
+
+        function findBestMove(sym) {
+          for (var i = 0; i < winPatterns.length; i++) {
+            var a = winPatterns[i][0];
+            var b = winPatterns[i][1];
+            var c = winPatterns[i][2];
+
+            if (board[a] === sym && board[b] === sym && board[c] === "") return c;
+            if (board[a] === sym && board[c] === sym && board[b] === "") return b;
+            if (board[b] === sym && board[c] === sym && board[a] === "") return a;
+          }
+          return -1;
+        }
+
+        function getSmartCpuMove() {
+          var winMove = findBestMove(cpsymbol);
+          if (winMove !== -1) return winMove;
+
+          var blockMove = findBestMove(psymbol);
+          if (blockMove !== -1) return blockMove;
+
+          var empty = [];
+          for (var i = 0; i < 9; i++) {
+            if (board[i] === "") {
+              empty.push(i);
+            }
+          }
+          return empty[Math.floor(Math.random() * empty.length)];
+        }
+
+        function makeMove(index) {
+          if (gameOver || cpuThinking || board[index] !== "") {
+            return;
+          }
+
+          // 1. Player Move
+          board[index] = psymbol;
+          document.getElementById("c" + index).innerText = psymbol;
+
+          if (checkWinner(psymbol)) {
+            pwins++;
+            document.getElementById("ywin").innerText = pwins;
+            document.getElementById("status").innerText = "You win! 🎉 (" + psymbol + ")";
+            gameOver = true;
+            return;
+          }
+
+          if (isBoardFull()) {
+            draw++;
+            document.getElementById("draws").innerText = draw;
+            document.getElementById("status").innerText = "It's a draw! 🤝";
+            gameOver = true;
+            return;
+          }
+
+          // 2. Computer Move (Smooth pause without "CPU is thinking..." text)
+          cpuThinking = true;
+
+          setTimeout(function () {
+            if (gameOver) {
+              cpuThinking = false;
+              return;
+            }
+
+            var cpuInd = getSmartCpuMove();
+            board[cpuInd] = cpsymbol;
+            document.getElementById("c" + cpuInd).innerText = cpsymbol;
+            cpuThinking = false;
+
+            if (checkWinner(cpsymbol)) {
+              cpwin++;
+              document.getElementById("cwin").innerText = cpwin;
+              document.getElementById("status").innerText = "You lose! (" + cpsymbol + ")";
+              gameOver = true;
+              return;
+            }
+
+            if (isBoardFull()) {
+              draw++;
+              document.getElementById("draws").innerText = draw;
+              document.getElementById("status").innerText = "It's a draw! 🤝";
+              gameOver = true;
+              return;
+            }
+
+            document.getElementById("status").innerText = "Your turn (" + psymbol + ")";
+          }, 400);
+        }
+
+        function checkWinner(sym) {
+          for (var i = 0; i < winPatterns.length; i++) {
+            var a = winPatterns[i][0];
+            var b = winPatterns[i][1];
+            var c = winPatterns[i][2];
+
+            if (board[a] === sym && board[b] === sym && board[c] === sym) {
+              return true;
+            }
+          }
+          return false;
+        }
+
+        function isBoardFull() {
+          for (var i = 0; i < 9; i++) {
+            if (board[i] === "") {
+              return false;
+            }
+          }
+          return true;
+        }
+
+        function resetBoard() {
+          board = ["", "", "", "", "", "", "", "", ""];
+          gameOver = false;
+          cpuThinking = false;
+
+          for (var i = 0; i < 9; i++) {
+            document.getElementById("c" + i).innerText = "";
+          }
+
+          document.getElementById("status").innerText = "Your turn (" + psymbol + ")";
+        }
+</script>
+  </body>
+  </html>
