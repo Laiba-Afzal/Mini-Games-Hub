@@ -1482,3 +1482,55 @@ body.memory-page #rules li strong {
   color: #ffffff;
   font-weight: 900;
 }
+
+/* ==========================================================================
+   6. MOBILE RESPONSIVENESS (Phones under 520px)
+   ========================================================================== */
+@media (max-width: 520px) {
+  body {
+    padding: 24px 12px 45px 12px;
+  }
+
+  body.guess-page h1,
+  body.rps-page h1,
+  body.ttt-page h1,
+  body.memory-page h1 {
+    font-size: 28px;
+    letter-spacing: 1px;
+  }
+
+  body.hub-page #pros table {
+    border-spacing: 6px 0;
+  }
+
+  body.hub-page #pros th,
+  body.hub-page #pros td {
+    padding: 10px 8px;
+    font-size: 13.5px;
+  }
+
+  body.hub-page #game1,
+  body.hub-page #game2,
+  body.hub-page #game3,
+  body.hub-page #game4 {
+    flex: 1 1 100%;
+  }
+
+  body.ttt-page #ttt {
+    border-spacing: 8px;
+  }
+
+  body.ttt-page #ttt td {
+    width: 74px;
+    height: 74px;
+    font-size: 32px;
+  }
+
+  body.rps-page button,
+  body.ttt-page #start button,
+  body.ttt-page #board button {
+    padding: 10px 16px;
+    font-size: 14.5px;
+    margin: 5px 4px;
+  }
+}
